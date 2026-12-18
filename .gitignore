@@ -1,0 +1,52 @@
+# dependencies
+node_modules/
+
+# build output
+server/dist/
+web/dist/
+
+# local runtime data
+server/data/
+*.log
+
+# local env (production env template lives in deploy/)
+.env
+server/.env
+web/.env.local
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Internal-only material (not part of the public repository)
+docs/QA.md
+docs/INTERNAL_*
+*.xlsx
+scripts/deploy.sh
+
+# Screenshots: publish only demo-data captures
+docs/screenshots/*
+!docs/screenshots/01-login-light.png
+!docs/screenshots/02-overview-light.png
+!docs/screenshots/03-users-light.png
+!docs/screenshots/04-user-drawer-light.png
+!docs/screenshots/05-groups-light.png
+!docs/screenshots/06-organization-light.png
+!docs/screenshots/07-audit-light.png
+!docs/screenshots/08-settings-light.png
+!docs/screenshots/09-overview-dark.png
+!docs/screenshots/10-services-light.png
+!docs/screenshots/11-mobile-overview-dark.png
+!docs/screenshots/12-mobile-sidebar-dark.png
+!docs/screenshots/13-mobile-login-dark.png
+!docs/screenshots/14-mobile-users-dark.png
+!docs/screenshots/15-command-palette-light.png
+!docs/screenshots/16-group-drawer-light.png
+!docs/screenshots/17-login-saved-connections-light.png
+!docs/screenshots/18-login-advanced-light.png
+!docs/screenshots/19-second-directory-overview-light.png
+!docs/screenshots/20-second-directory-settings-light.png
+!docs/screenshots/36-overview-layout-before.png
+!docs/screenshots/37-overview-layout-after.png

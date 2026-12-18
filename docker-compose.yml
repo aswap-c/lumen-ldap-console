@@ -1,0 +1,37 @@
+# Lumen LDAP Console — example deployment of the published multi-arch image.
+# The image and this compose file contain NO LDAP connection information:
+# open http://<host>:18080/ and enter the LDAP URL / Base DN / admin DN /
+# password on the login page. Saved browser profiles never contain passwords.
+#
+# Optional: uncomment LDAP_* below to prefill the login page (and let scripts
+# that omit `connection` target a default directory). Keep secrets out of
+# committed files; use an env_file or your orchestrator's secret store.
+name: lumen-ldap-console
+
+services:
+  lumen:
+    image: ccr.ccs.tencentyun.com/muzhou/lumen-ldap-console:latest
+    # Or pin: ccr.ccs.tencentyun.com/muzhou/lumen-ldap-console:1.2.4
+    container_name: lumen-ldap-console
+    restart: unless-stopped
+    ports:
+      - "18080:18080"
+    environment:
+      TZ: Asia/Shanghai
+      # Optional default-connection prefill (leave unset for a blank login page):
+      # LDAP_URL: ldap://ldap.example.com:389
+      # LDAP_BASE_DN: dc=example,dc=com
+      # LDAP_ADMIN_DN: cn=admin,dc=example,dc=com
+      # LDAP_CONNECTION_NAME: Example Directory
+      # LDAP_PRODUCT: OpenLDAP
+      # LDAP_VERSION: 2.6.15
+      # LDAP_ALLOWED_HOSTS: ldap.example.com,*.internal.example.com
+      # LDAP_SKIP_WRITE_CHECK: "false"
+    volumes:
+      - lumen-data:/app/data
+    # If the LDAP directory runs on this same Docker host and is reachable only
+    # on 127.0.0.1, either point LDAP_URL at the host's LAN/bridge IP, or (Linux)
+    # use network_mode: host so the container can reach 127.0.0.1 directly.
+
+volumes:
+  lumen-data:

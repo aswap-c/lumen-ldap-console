@@ -1,0 +1,22 @@
+# Version control / local tooling
+.git
+.gitignore
+.DS_Store
+*.log
+.dockerignore
+Dockerfile
+
+# Dependencies and local build output (rebuilt in the image)
+**/node_modules
+server/dist
+web/dist
+**/*.tsbuildinfo
+
+# Local runtime data / secrets / docs / deployment scripts
+server/data
+**/.env
+docs
+scripts
+deploy
+README.md
+docker-compose.yml
